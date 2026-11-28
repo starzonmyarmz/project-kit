@@ -56,6 +56,8 @@ copier copy --defaults --vcs-ref HEAD \
   <kit> ~/Code/<name>
 ```
 
+A reascript also needs `-d "reapack_category=<Category>"`: the ReaPack category folder, such as `MIDI Editor` or `Mastering`.
+
 Then in `~/Code/<name>`:
 
 - `git init -b main`
@@ -69,6 +71,7 @@ Check that it builds before going public:
 | vst-plugin | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (the first build takes a few minutes) |
 | swift-app | `swift format lint --strict --recursive Package.swift Sources Tests scripts/make-icon.swift`, `swift test`, `scripts/build-app.sh` |
 | rust-app | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (the first Bevy build takes several minutes) |
+| reascript | `scripts/test` |
 | other | `scripts/release --dry-run` exits with "nothing to release" |
 
 If a check fails, the kit has a bug. Fix it in the kit, commit it there, and render again. Don't patch the new project by hand.
@@ -95,6 +98,7 @@ Topics: `vibe-coded`, plus the ones for the stack and the places it ships.
 | swift-app | `swift`, `macos` (add `swiftui`, `appkit`, `menu-bar-app` as they fit) |
 | rust-app | `rust`, `bevy-engine`, `egui`, `macos`, `windows`, `linux` (add `game` if it is one) |
 | python | `python` (add `cli` if it's a command-line tool) |
+| reascript | `reaper`, `reascript`, `reapack`, `lua`, `music-production` |
 | Homebrew cask | `homebrew-cask` |
 | Homebrew formula | `homebrew-formula` |
 | itch.io | `itch-io` |

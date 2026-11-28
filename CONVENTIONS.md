@@ -59,6 +59,7 @@ SemVer, with one source of truth per stack:
 | JS/TS | `package.json`; any Tauri `Cargo.toml` is synced by the release script |
 | Python | `pyproject.toml` |
 | Alfred | nowhere in the repo: it's baked into `info.plist` from the tag at build time (the Alfred workflows) |
+| ReaScript | the tag; `scripts/pre-release.sh` writes it into the main script's `@version` header, which ReaPack reads (rearmg) |
 
 Tags are always `v` + the exact version (`v1.4.0`). A tag without the `v` never triggers CI. A version with `-` (e.g. `1.0.0-beta.1`) is published as a pre-release.
 
