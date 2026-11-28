@@ -1,0 +1,23 @@
+-- @description {{ display_name }}
+-- @author {{ author }}
+-- @version 0.0.0
+-- @changelog
+--   - First version.
+--
+-- @link https://github.com/{{ owner }}/{{ name }}
+-- @about
+--   # {{ display_name }}
+--
+--   {{ description }}
+-- @provides
+--   [main] .
+--   lib/core.lua
+
+local dir = debug.getinfo(1, "S").source:match("@?(.*[/\\])")
+package.path = dir .. "lib/?.lua;" .. package.path
+
+local core = require("core")
+
+reaper.Undo_BeginBlock()
+reaper.ShowConsoleMsg(core.greeting("{{ display_name }}") .. "\n")
+reaper.Undo_EndBlock("{{ display_name }}", -1)

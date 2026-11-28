@@ -22,6 +22,8 @@ _skip_if_exists:
   - "{% if stack == 'python' %}pyproject.toml{% endif %}"
   - "{% if stack == 'python' %}src/**{% endif %}"
   - "{% if stack == 'python' %}tests/**{% endif %}"
+  - "{% if stack == 'reascript' %}{{ reapack_category }}/**{% endif %}"
+  - "{% if stack == 'reascript' %}tests/**{% endif %}"
 
 name:
   type: str
@@ -57,7 +59,15 @@ stack:
     Mac app (SwiftPM): swift-app
     Desktop app for macOS, Windows and Linux (Rust + Bevy): rust-app
     Python package or CLI (pyproject.toml): python
+    REAPER script (Lua ReaScript, published with ReaPack): reascript
     Something else (version from tags only): other
+
+reapack_category:
+  type: str
+  help: ReaPack category, the folder the scripts live in (e.g. MIDI Editor, Mastering)
+  default: Various
+  when: "{{ stack == 'reascript' }}"
+  validator: "{% if not (reapack_category | regex_search('^[A-Za-z][A-Za-z0-9 ]*$')) %}Use letters, digits and spaces{% endif %}"
 
 crate:
   type: str
@@ -86,7 +96,7 @@ starter:
   type: bool
   help: Include the starter-only files (example engine, golden render and UI mock, or example app and test)? Say no when adopting an existing repo.
   default: true
-  when: "{{ stack in ['vst-plugin', 'swift-app', 'rust-app', 'python'] }}"
+  when: "{{ stack in ['vst-plugin', 'swift-app', 'rust-app', 'python', 'reascript'] }}"
 
 xcodegen:
   type: bool

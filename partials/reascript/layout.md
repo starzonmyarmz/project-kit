@@ -1,0 +1,5 @@
+- `{{ reapack_category }}/`: the ReaPack package. reapack-index skips files at the repo root, so it has to live in a category folder.
+  - `{{ display_name }}.lua`: the main action. Its header is the package's metadata (`@version`, `@changelog`, `@provides`).
+  - `lib/`: modules the actions `require`. Pure logic has no `reaper` calls, so it runs under plain `lua`.
+- `tests/`: `run.lua` runs every `test_*.lua` in the folder, with tiny `test`, `eq`, `near` and `ok` helpers.
+- `scripts/`: release tooling (`release`, `version.sh`, `pre-release.sh`, `changelog-notes`, `check-changelog`) and `test`.
