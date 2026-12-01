@@ -40,7 +40,7 @@ Then ask the rest in one AskUserQuestion call:
    - DESIGN.md (preselect for anything with a UI)
    - VOICE.md
    - Sponsor button (FUNDING.yml; public only, preselect when public)
-   - Community files (CONTRIBUTING, SECURITY, code of conduct, issue forms; public only)
+   - Community files (SECURITY, code of conduct, issue forms, and outside-contributor guidance in CONTRIBUTING; public only)
 
 The display name defaults to the title-cased name (`sputnik` becomes `Sputnik`). Mention the default and let the user change it. The same goes for the app ID: `com.iamdanielmarino.<name>` for plugins and apps.
 
@@ -113,7 +113,7 @@ Add one or two topics for what it does (`cpu-monitor`, `voxel-editor`), and say 
 
 ## 5. Secrets
 
-Never ask the user to paste a secret into the chat. For each secret the project's README lists under Releases, tell the user to type it with the `!` prefix, so the value goes straight to `gh` without passing through this conversation:
+Never ask the user to paste a secret into the chat. For each secret the project's CONTRIBUTING.md lists under Releases, tell the user to type it with the `!` prefix, so the value goes straight to `gh` without passing through this conversation:
 
 ```
 ! gh secret set BUTLER_API_KEY -R starzonmyarmz/<name>

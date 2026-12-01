@@ -5,6 +5,7 @@ _exclude:
   - .DS_Store
 _skip_if_exists:
   - README.md
+  - CONTRIBUTING.md
   - CHANGELOG.md
   - DESIGN.md
   - VOICE.md
@@ -164,6 +165,6 @@ sponsors:
 
 oss_community:
   type: bool
-  help: Add CONTRIBUTING, SECURITY, CODE_OF_CONDUCT and issue forms?
+  help: Add SECURITY, CODE_OF_CONDUCT, issue forms and CONTRIBUTING's guidance for outside contributors?
   default: false
   when: "{{ public }}"

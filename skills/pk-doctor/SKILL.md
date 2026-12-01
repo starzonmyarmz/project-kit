@@ -20,6 +20,7 @@ Run each with a simple command. Mark it ✅, ⚠️ (drifted, still works) or �
 2. **Agent docs**
    - `CLAUDE.md` is `@AGENTS.md`.
    - AGENTS.md has these sections: Commands, Layout, Invariants and footguns, Conventions, Releasing.
+   - CONTRIBUTING.md exists with the develop and release sections from CONVENTIONS, and the README has none of them (Develop, Releases, Building, Tests, Working on the UI, CI and releases). A README that still has them is ⚠️: move the sections into CONTRIBUTING.md as they are.
 3. **Commits.** The share of the last 30 subjects that are Conventional Commits with Title-Case scopes (`git log -30 --format=%s`). List the ones that aren't.
 4. **Changelog**
    - `CHANGELOG.md` exists with an `## [Unreleased]` section.

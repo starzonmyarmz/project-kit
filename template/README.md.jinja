@@ -9,37 +9,6 @@
 {%- else -%}
 {% include 'partials/' ~ stack ~ '/readme-install.md' %}
 
-## Develop
-
-{% include 'partials/' ~ stack ~ '/commands.md' %}
-
-## Releases
-
-Versions follow [SemVer](https://semver.org), and the commits since the last release decide the bump:
-
-| Commits since the last release | Bump |
-|---|---|
-| a `!` or `BREAKING CHANGE:` footer | major (minor before 1.0) |
-| `feat` | minor |
-| `fix`, `perf`, `revert` | patch |
-| anything else | no release |
-
-`scripts/release` shows the computed bump and the changelog, then commits, tags `vX.Y.Z` and pushes. Pass `patch`, `minor`, `major` or an exact version to override, and `--dry-run` to only look.
-{%- if stack == 'reascript' %} `scripts/pre-release.sh` writes the version and changelog into the `@version` and `@changelog` headers of `{{ display_name }}.lua`, which is what ReaPack reads. The tag runs `.github/workflows/release.yml` and `.github/workflows/index.yml`, which publishes the ReaPack index to GitHub Pages (Settings → Pages → Source: GitHub Actions).
-{%- else %} The tag runs `.github/workflows/release.yml`.
-{%- endif %}
-{%- set secrets = [] %}
-{%- if stack == 'rust-app' or (stack == 'swift-app' and not local_only) %}{% set _ = secrets.append('`SIGNING_CERT_P12` and `SIGNING_CERT_PASSWORD`: your long-lived self-signed code-signing certificate, exported as a .p12 and base64-encoded. Without them the release fails rather than signing ad hoc, which would make macOS forget the app\'s permissions on every update.') %}{% endif %}
-{%- if 'itch' in ships and stack == 'rust-app' %}{% set _ = secrets.append('`BUTLER_API_KEY`: an itch.io API key, plus the repo variable `ITCH_TARGET` (`user/game`). Each platform goes to its own channel: `macos`, `windows` and `linux`') %}
-{%- elif 'itch' in ships %}{% set _ = secrets.append('`BUTLER_API_KEY`: an itch.io API key, plus the repo variable `ITCH_TARGET` (`user/game:channel`)') %}{% endif %}
-{%- if secrets %}
-
-The release workflow needs these repo secrets:
-{% for secret in secrets %}
-- {{ secret }}
-{%- endfor %}
-{%- endif %}
-
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
 ## License

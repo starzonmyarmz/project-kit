@@ -180,11 +180,19 @@ The first lines are always the same. Sections after that are used only when they
 4. A short pitch: what it is and who it's for.
 5. **Features** or **How it works** / **Controls** / **Settings** (a table).
 6. **Install**: Homebrew first, then Releases/itch. Include the Gatekeeper note when the build is self-signed.
-7. **Develop**: the commands for running, testing and building.
-8. **Releases**: the bump table, what CI does, and the secrets it needs.
-9. **Credits** / **License**.
+7. **Credits** / **License**.
 
-- Plugins name these sections the way the existing plugins do (Ghosted, Halfwit, Sputnik): the pitch, then **How it works**, **Controls** (with each control's range), **Tips**, **Installing**, **Building**, **Tests**, **Working on the UI**, **CI and releases**, and **Built with**, which credits the nice-plug fork and the embedded fonts. GitHub shows the license, so plugins don't repeat it.
+- Plugins name these sections the way the existing plugins do (Ghosted, Halfwit, Sputnik): the pitch, then **How it works**, **Controls** (with each control's range), **Tips**, **Installing**, and **Built with**, which credits the nice-plug fork and the embedded fonts. GitHub shows the license, so plugins don't repeat it.
+- The README is for people using the project. Developing and releasing it belong in CONTRIBUTING.md.
+
+### CONTRIBUTING
+
+Every project has one. GitHub links it from the repo, so the README doesn't.
+
+1. **Develop**: the commands for running, testing and building. Plugins split this into **Building**, **Tests** and **Working on the UI**.
+2. **Releases** (plugins: **CI and releases**): the bump table, what CI does, and the secrets it needs.
+
+Public OSS projects (below) open with how to report bugs and security problems, plus **Rules of the road** and **Commit style**.
 - No badges, except a single CI badge on public OSS projects.
 - Screenshots are made by a script or the screenshot skill, never by hand. That way they can be retaken.
 - Screenshots are taken on your machine, committed with the UI change they show, and retaken by `scripts/release`, never by a workflow. A bot committing to `main` after every push or release leaves the local `main` behind. (sputnik)
@@ -217,7 +225,7 @@ The wizard offers these per project:
 ### Public OSS extras
 
 Only for public projects that want outside contributors (roxel):
-- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, and CONTRIBUTING.md's guidance for outside contributors.
 - Issue forms with blank issues off.
 - A PR template.
 - An mdBook site in `docs/`, deployed to Pages.

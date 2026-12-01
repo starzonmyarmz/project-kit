@@ -43,7 +43,7 @@ The `/pk-new-project` skill asks the questions, runs these, creates the GitHub r
 
 ## Starter files
 
-The files listed in `_skip_if_exists` in `copier.yml` belong to the project once it exists: README, CHANGELOG, DESIGN/VOICE, `Cargo.lock`, and the plugin's code, tests and UI. Copier creates them once and never overwrites them. Everything else is managed: `copier update` merges kit changes into it three ways, keeping the project's own edits.
+The files listed in `_skip_if_exists` in `copier.yml` belong to the project once it exists: README, CONTRIBUTING, CHANGELOG, DESIGN/VOICE, `Cargo.lock`, and the plugin's code, tests and UI. Copier creates them once and never overwrites them. Everything else is managed: `copier update` merges kit changes into it three ways, keeping the project's own edits.
 
 ## Adopting an existing project
 
