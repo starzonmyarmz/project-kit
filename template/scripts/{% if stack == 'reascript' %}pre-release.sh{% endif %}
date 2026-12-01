@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 packages=()
 while IFS= read -r -d '' file; do
   grep -q '^-- @version ' "$file" && packages+=("$file")
-done < <(git ls-files -z --cached --others --exclude-standard -- ':(glob)*/*.lua')
+done < <(git ls-files -z --cached --others --exclude-standard -- ':(glob)*/*.lua' ':(exclude)tests')
 ((${#packages[@]})) || { echo "pre-release: no script in a category folder has an @version line" >&2; exit 1; }
 
 if [[ ${1:-} == --check ]]; then
