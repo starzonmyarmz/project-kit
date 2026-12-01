@@ -1,5 +1,6 @@
 - Tags are always `v` + the exact version. A tag without the `v` never triggers the release workflow.
 - REAPER runs Lua 5.4. Test with 5.4, which `scripts/test` checks.
-- The version lives in `@version` in `{{ display_name }}.lua`, written by `scripts/pre-release.sh`. reapack-index makes a version from each commit that changes it, so never edit it by hand.
+- Every package shares the repo's version. `scripts/pre-release.sh` writes it into the `@version` of every script in a category folder that has one. reapack-index makes a version from each commit that changes it, so never edit it by hand.
+- The current version is the highest of the last tag and every script's `@version` (`scripts/version.sh`), so a script brought in from elsewhere never gets a lower version than the one people have installed.
 - Lib files carry `@noindex` and are listed in `@provides` without `[main]`, so they stay out of the Action List.
 - Every change to the project ends in one undo point, so one undo takes it back: `Undo_BeginBlock`/`Undo_EndBlock` around synchronous work, or a single `Undo_OnStateChange2` at the end of work spread over `defer` calls.
