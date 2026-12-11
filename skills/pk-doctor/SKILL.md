@@ -35,6 +35,7 @@ Run each with a simple command. Mark it ✅, ⚠️ (drifted, still works) or �
    - LICENSE is MIT with the right name.
    - `.gitignore` covers the baseline in CONVENTIONS.
    - `.worktreeinclude` exists where the stack needs one.
+   - A tracked `.claude/settings.json` turns on the `pk-changelog`, `pk-doctor` and `pk-release` skills, plus `rust-analyzer-lsp@claude-plugins-official` in a Rust repo.
    - CODEOWNERS is present.
    - A public repo has `.github/FUNDING.yml`, unless `.copier-answers.yml` says `sponsors: false`.
 8. **GitHub** (`gh repo view --json description,repositoryTopics,homepageUrl,visibility,hasWikiEnabled,hasProjectsEnabled,deleteBranchOnMerge`)

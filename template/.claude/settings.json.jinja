@@ -1,0 +1,12 @@
+{
+{%- if stack in ['vst-plugin', 'rust-app'] %}
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+{%- endif %}
+  "skillOverrides": {
+    "pk-changelog": "on",
+    "pk-doctor": "on",
+    "pk-release": "on"
+  }
+}

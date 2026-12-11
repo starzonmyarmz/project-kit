@@ -210,6 +210,7 @@ Public OSS projects (below) open with how to report bugs and security problems, 
   7. Releasing.
 - It only holds what's specific to the project. Rules that apply everywhere live in the global `~/.claude/CLAUDE.md` and the kit's skills.
 - Big projects add a `CLAUDE.md` in a subdirectory for its own area, loaded only when work happens there. (roxel)
+- Every kit repo commits a `.claude/settings.json` that turns on what the global settings keep off: the `pk-changelog`, `pk-doctor` and `pk-release` skills, and in Rust repos the `rust-analyzer-lsp@claude-plugins-official` plugin. The global gitignore ignores that file, so `.gitignore` has `!.claude/settings.json`.
 
 ### Optional design docs
 
