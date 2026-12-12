@@ -114,7 +114,7 @@ The same contract for every stack, with a different implementation per stack:
 scripts/release [auto|patch|minor|major|X.Y.Z] [--dry-run] [-y]
 ```
 
-1. Preflight: on `main`, clean tree, local `main` equal to `origin/main`, the tag doesn't exist yet, and `[Unreleased]` isn't empty if there are `feat`/`fix`/`perf` commits.
+1. Preflight: on `main`, clean tree, local `main` equal to `origin/main`, the tag doesn't exist yet, `[Unreleased]` isn't empty if there are `feat`/`fix`/`perf` commits, and no version that's already out has gained changelog entries since the last tag. That last one happens when a PR open during a release merges after it: git can put its entry in the section that just shipped, without a conflict. (tendril)
 2. Work out the version, write it to the source of truth, and finalize the changelog. If `scripts/pre-release.sh` exists, run it with the new version (and with `--check` during preflight), so anything that shows the version, like a plugin's README screenshot, lands in the release commit.
 3. Commit `chore(Release): X.Y.Z`, create an annotated tag `vX.Y.Z`, and push `main` and the tag.
 4. The tag-triggered `release.yml` takes over:

@@ -16,6 +16,7 @@ Releasing is outward-facing: it pushes a tag, publishes a release and may update
 Run `scripts/release $ARGUMENTS --dry-run`.
 
 - If it says the changelog is empty, run `/pk-changelog` first, then come back.
+- If it lists entries under versions that were already out, a PR probably merged after the last tag. Show them, and at step 2 offer to move them to `[Unreleased]` in their own `docs(Changelog)` commit and push it before releasing. Include them in the release notes you show.
 - If it says there's nothing to release, say so and stop, unless the user passed an explicit bump.
 - Any other preflight error (not on main, dirty tree, behind origin): report it and stop. Don't fix it on your own.
 
