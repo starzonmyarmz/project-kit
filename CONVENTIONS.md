@@ -128,7 +128,7 @@ Publish jobs, depending on how the project ships:
 
 | Target | How | Secret or variable |
 |---|---|---|
-| Homebrew tap | No job. `packaging/<name>.rb` is a template (`@VERSION@`, `@SHA256:<file>@`) listed in `starzonmyarmz/homebrew-tap`'s `projects` file. The tap's Update workflow renders it from the latest release's `SHA256SUMS` hourly, or when `/pk-release` starts it | none |
+| Homebrew tap | No job. `packaging/<name>.rb` is a template (`@VERSION@`, `@SHA256:<file>@`) listed in `starzonmyarmz/homebrew-tap`'s `projects` file. The tap's Update workflow renders it from the latest release's `SHA256SUMS` hourly, or when `/pk-release` starts it. After a plugin's first release, it also joins the tap's hand-written `audio-plugins` cask, which depends on every plugin's cask so one command installs them all | none |
 | itch.io | Push with butler and `--userversion X.Y.Z` | `BUTLER_API_KEY`, variable `ITCH_TARGET` |
 | GitHub Pages | Separate `pages.yml` on push to `main` (sites and docs aren't versioned) | none |
 | Nowhere (`local`, Mac apps only) | No build on GitHub at all, not even a check workflow: the app is built and installed from source with `scripts/install.sh`. The release is notes only (keepup) | none |
@@ -136,7 +136,8 @@ Publish jobs, depending on how the project ships:
 macOS builds are self-signed, not notarized:
 - One long-lived certificate per app, so Launch at Login and other permissions survive updates. (hogs)
 - Its secrets are `SIGNING_CERT_P12` and `SIGNING_CERT_PASSWORD`. A release fails without them rather than signing ad hoc.
-- Casks remove the quarantine flag in a `postflight`.
+- Casks remove the quarantine flag: an app's in `postflight_steps`, a plugin's from its staged files in `preflight_steps`, before Homebrew moves them into `~/Library/Audio/Plug-Ins`. Plugins are signed ad hoc only, so a quarantined one never loads in a DAW.
+- Homebrew loads a cask from the tap once it's trusted. `brew install <owner>/tap/<name>` trusts the cask it names, but not the casks `audio-plugins` depends on, so its README line runs `brew trust --tap <owner>/tap` first.
 - The README and `INSTALL.txt` explain the `xattr -dr com.apple.quarantine` workaround.
 
 Every app's ID is `com.iamdanielmarino.<name>`, whatever kind of app it is: the bundle ID for Mac apps, the CLAP ID for plugins. A VST3 class ID is 16 raw bytes rather than a reverse-DNS name, so plugins use `<TypeName>DanielMarino`, cut to 16 bytes or padded with `_` (`SputnikDanielMar`). Plugins name their vendor `Daniel Marino`.

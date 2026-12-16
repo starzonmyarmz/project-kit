@@ -1,0 +1,16 @@
+cask "{{ name }}" do
+  version "@VERSION@"
+  sha256 "@SHA256:{{ name }}-@VERSION@.zip@"
+
+  url "https://github.com/{{ owner }}/{{ name }}/releases/download/v#{version}/{{ name }}-#{version}.zip"
+  name "{{ display_name }}"
+  desc "{{ description }}"
+  homepage "https://github.com/{{ owner }}/{{ name }}"
+
+  vst3_plugin "macOS/{{ display_name }}.vst3"
+  artifact "macOS/{{ display_name }}.clap", target: "~/Library/Audio/Plug-Ins/CLAP/{{ display_name }}.clap"
+
+  preflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ '{{' }}staged_path{{ '}}' }}"]
+  end
+end

@@ -61,4 +61,6 @@ gh run watch <id> -R starzonmyarmz/homebrew-tap --exit-status
 
 Then confirm the tap's commit says `chore(<name>): update to X.Y.Z`. If the project isn't in the tap's `projects` file, say so and offer to add it.
 
+For a plugin's first release, also add it to `Casks/audio-plugins.rb` in `~/Code/homebrew-tap`: add `"<owner>/tap/<name>"` to `depends_on cask:`, keeping the list alphabetical, commit it as `feat(audio-plugins): add <Display Name>` and push. Then run `brew update` followed by `brew install --cask --dry-run <owner>/tap/audio-plugins` to check that it resolves. A plugin goes in only once its own cask exists, since one missing dependency stops the whole bundle from installing.
+
 When it fails, show the failing step (`gh run view <id> --log-failed`) and propose a fix. Don't delete or move the tag without asking: people may already have the release.

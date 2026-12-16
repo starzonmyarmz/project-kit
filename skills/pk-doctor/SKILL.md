@@ -46,6 +46,7 @@ Run each with a simple command. Mark it ✅, ⚠️ (drifted, still works) or �
    - Topics include `vibe-coded`, not `vibecode` or `vibecoded`, plus the stack's topics from `pk-new-project`.
    - Secrets for what the project ships are set (`gh secret list`: names only): `SIGNING_CERT_P12` and `SIGNING_CERT_PASSWORD` for swift-app (unless `ships` is `local`, whose releases carry notes only) and rust-app, `BUTLER_API_KEY` and the `ITCH_TARGET` variable for itch.io.
    - With a Homebrew cask or formula: each `packaging/*.rb` is listed in `starzonmyarmz/homebrew-tap`'s `projects` file and uses `@SHA256:<file>@`, not `@SHA256@`. The release workflow has no tap job, and a leftover `HOMEBREW_TAP_TOKEN` secret is ⚠️ (delete it).
+   - A released plugin ships a Homebrew cask, and the tap's `Casks/audio-plugins.rb` lists it under `depends_on cask:`. Either one missing is ⚠️.
 9. **IDs.**
    - The app ID is `com.iamdanielmarino.<name>`.
    - A plugin's VST3 class ID is `<TypeName>DanielMarino`, cut or padded to 16, and its `VENDOR` is "Daniel Marino".

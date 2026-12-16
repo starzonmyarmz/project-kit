@@ -35,7 +35,7 @@ Then ask the rest in one AskUserQuestion call:
    - Something else
    Read the current choices from `copier.yml` rather than this list, since stacks get added.
 2. **Visibility:** Public (recommended) or Private.
-3. **Ships to** (multi-select): GitHub release, Homebrew cask, Homebrew formula, itch.io, GitHub Pages, or, for a Mac app only you will run, Nowhere (`local`, on its own): you build and install it yourself, and GitHub never builds it.
+3. **Ships to** (multi-select): GitHub release, Homebrew cask, Homebrew formula, itch.io, GitHub Pages, or, for a Mac app only you will run, Nowhere (`local`, on its own): you build and install it yourself, and GitHub never builds it. Preselect GitHub release and Homebrew cask for a plugin.
 4. **Extras** (multi-select):
    - DESIGN.md (preselect for anything with a UI)
    - VOICE.md

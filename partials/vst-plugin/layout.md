@@ -2,6 +2,9 @@
 - `plugin/src/params.rs`: the parameters. Their defaults come from `Settings::default()`, and `settings()` turns them into the engine's `Settings`.
 - `plugin/src/lib.rs`: host plumbing, plugin IDs and `PAGE` (title, window size, version).
 - `plugin/src/editor.rs`, `bridge.rs`: the webview editor and its message bridge. Don't add another channel to `editor.rs`; use `WebEditor::with_feed`.
+{%- if 'homebrew-cask' in ships %}
+- `packaging/{{ name }}.rb`: the cask template `{{ owner }}/homebrew-tap` renders from each release.
+{%- endif %}
 {% if starter %}- `plugin/tests/`: engine tests, golden renders in `golden/`, real DI recordings in `di/`, and `mock.rs`, which keeps `ui/mock.json` in step with the params.
 - `ui/index.html`: the editor page, compiled into the plugin. `ui/mock.json` drives it in a browser.
 {%- elif goldens %}- `plugin/tests/`: engine tests, golden renders in `golden/` and real DI recordings in `di/`. `support/` has the WAV and golden helpers.

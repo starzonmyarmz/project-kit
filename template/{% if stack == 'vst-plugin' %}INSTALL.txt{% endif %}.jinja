@@ -8,7 +8,11 @@ your DAW supports it.
 
 macOS (Apple Silicon and Intel)
 -------------------------------
+{% if 'homebrew-cask' in ships %}
+With Homebrew, skip the steps below and run:
 
+   brew install --cask {{ owner }}/tap/{{ name }}
+{% endif %}
 1. In Finder, choose Go > Go to Folder and enter:
    ~/Library/Audio/Plug-Ins
 2. Copy macOS/{{ display_name }}.vst3 into the VST3 folder.

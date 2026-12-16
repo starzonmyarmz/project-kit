@@ -21,8 +21,30 @@ arrow keys. Double-click a knob to reset it.
 <!-- A few settings for particular sounds. -->
 
 ## Installing
+{% if 'homebrew-cask' in ships %}
+On macOS, with [Homebrew](https://brew.sh):
 
+```sh
+brew install --cask {{ owner }}/tap/{{ name }}
+```
+
+The cask installs the VST3 and CLAP plugins and clears the quarantine
+flag, so macOS lets your DAW load them. If you installed {{ display_name }} from
+the zip before, delete `{{ display_name }}.vst3` and `{{ display_name }}.clap` from
+`~/Library/Audio/Plug-Ins` first: Homebrew won't install over them.
+
+To install all of my plugins at once, trust the tap first, so Homebrew
+can load each plugin's cask:
+
+```sh
+brew trust --tap {{ owner }}/tap
+brew install --cask {{ owner }}/tap/audio-plugins
+```
+
+On Windows, or without Homebrew, download the zip from
+{%- else %}
 Download the zip from
+{%- endif %}
 [Releases](https://github.com/{{ owner }}/{{ name }}/releases/latest)
 and follow `INSTALL.txt` inside it. The plugin isn't signed or
 notarized, so macOS may need `xattr -dr com.apple.quarantine` on it
