@@ -150,7 +150,8 @@ The kit asks for these IDs with those defaults and saves them in `.copier-answer
 - `concurrency` cancels earlier runs on the same ref.
 - Formatting and lint are strict errors: `cargo fmt --check` + `clippy -D warnings`, `swift format lint`, prettier + stylelint, `ruff`.
 - Tests run.
-- A build checks that the artifact can be produced (e.g. clap-validator for plugins).
+- A build checks that the artifact can be produced (e.g. clap-validator for plugins). Plugins build only on push to `main`, not on PRs, so a PR doesn't wait in the macOS runner queue.
+- Plugins skip `check.yml` for changes that touch only docs or packaging (`paths-ignore`).
 - The changelog gate runs on PRs only.
 
 Optional workflows:
